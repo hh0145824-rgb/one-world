@@ -1,0 +1,6 @@
+{
+  "name": "One World",
+  "description": "منصة تواصل اجتماعي عالمية ثنائية اللغة (عربي/إنجليزي) لمشاركة اللحظات والقصص من مختلف دول العالم. A bilingual global social platform connecting voices across countries.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
