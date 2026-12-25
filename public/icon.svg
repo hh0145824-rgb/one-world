@@ -1,12 +1,19 @@
-<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="One World">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1877f2"/>
-      <stop offset="100%" stop-color="#0ea5e9"/>
+    <linearGradient id="owBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#1877F2" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="owRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.95" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="115" fill="url(#g)"/>
-  <circle cx="256" cy="256" r="145" fill="none" stroke="#ffffff" stroke-width="24"/>
-  <ellipse cx="256" cy="256" rx="72" ry="145" fill="none" stroke="#ffffff" stroke-width="20"/>
-  <line x1="111" y1="256" x2="401" y2="256" stroke="#ffffff" stroke-width="20"/>
+  <rect width="512" height="512" rx="112" fill="url(#owBg)" />
+  <circle cx="256" cy="256" r="142" fill="none" stroke="url(#owRing)" stroke-width="24" />
+  <ellipse cx="256" cy="256" rx="68" ry="142" fill="none" stroke="url(#owRing)" stroke-width="20" />
+  <line x1="114" y1="256" x2="398" y2="256" stroke="url(#owRing)" stroke-width="20" stroke-linecap="round" />
+  <path d="M138 192 Q256 226 374 192" fill="none" stroke="url(#owRing)" stroke-width="16" stroke-linecap="round" />
+  <path d="M138 320 Q256 286 374 320" fill="none" stroke="url(#owRing)" stroke-width="16" stroke-linecap="round" />
 </svg>
