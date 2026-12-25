@@ -14,16 +14,36 @@
       content="A glassmorphic bilingual global social platform connecting voices across countries with stories, instant translation, and worldwide trends."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/image_6671de78.jpg" />
+    <meta property="og:image:alt" content="One World" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/image_6671de78.jpg" />
     <meta name="theme-color" content="#1877f2" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="One World" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/jpeg" href="/image_f77cf59b.jpg" />
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="/image_f77cf59b.jpg" />
+    <link rel="icon" type="image/jpeg" sizes="512x512" href="/image_f77cf59b.jpg" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <script>
+      /* Early PWA Service Worker registration & beforeinstallprompt capture in <head> */
+      window.deferredPrompt = null;
+      window.__owDeferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.deferredPrompt = e;
+        window.__owDeferredPrompt = e;
+        if (typeof window.__owOnPwaPromptReady === 'function') {
+          window.__owOnPwaPromptReady();
+        }
+      });
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      }
+    </script>
 
     <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -7003,6 +7023,75 @@
         background: #111827;
         animation: livePulse 1.4s ease-in-out infinite;
       }
+      /* ---- Responsive Hero Banner ---- */
+      .ow-hero-banner {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 6.2;
+        min-height: 168px;
+        max-height: 290px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface-card);
+        border: 1px solid var(--line-border);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        margin-bottom: 14px;
+      }
+      html.dark .ow-hero-banner {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+      .ow-hero-banner.ow-hero-fallback {
+        background: linear-gradient(135deg, #1d4ed8 0%, #1877f2 52%, #0ea5e9 100%);
+      }
+      .ow-hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+      .ow-hero-img[hidden] {
+        display: none;
+      }
+      .ow-hero-scrim {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 18px 20px;
+        background: linear-gradient(to top, rgba(10, 18, 34, 0.72) 0%, rgba(10, 18, 34, 0.24) 48%, transparent 100%);
+        color: #ffffff;
+        pointer-events: none;
+      }
+      .ow-hero-title {
+        margin: 0;
+        font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      }
+      .ow-hero-sub {
+        margin: 4px 0 0;
+        font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+        font-weight: 600;
+        color: rgba(241, 245, 249, 0.94);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+      }
+      @media (max-width: 640px) {
+        .ow-hero-banner {
+          aspect-ratio: 16 / 8.5;
+          min-height: 155px;
+          border-radius: 14px;
+          margin-bottom: 12px;
+        }
+        .ow-hero-scrim {
+          padding: 14px 16px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -7492,7 +7581,7 @@
       <div class="pwa-guide-card">
         <div class="pwa-guide-head">
           <div class="pwa-guide-brand">
-            <img src="/pwa-192x192.png" alt="One World" class="pwa-guide-appicon" />
+            <img src="/image_f77cf59b.jpg" alt="One World" class="pwa-guide-appicon" onerror="this.onerror=null;this.src='/pwa-192x192.png';" />
             <div>
               <h3 class="pwa-guide-title" id="pwaGuideTitle"></h3>
               <p class="pwa-guide-sub" id="pwaGuideSub"></p>
@@ -7883,6 +7972,7 @@
             pwaGuideOk: 'حسناً، فهمت',
             pwaInstalledToast: 'تم تثبيت تطبيق One World بنجاح على جهازك! 🎉',
             pwaOfflineText: 'وضع عدم الاتصال — يتم عرض البيانات المحفوظة مؤقتاً',
+            heroTagline: 'اكتشف العالم، شارك لحظاتك وتواصل بلا حدود',
             adminWalletTitle: 'إدارة المحفظة وطلبات بريدي موب',
             adminRipLabel: 'إعداد رقم RIP الخاص بالأدمن',
             adminRipSave: 'حفظ بيانات RIP',
@@ -8376,6 +8466,7 @@
             pwaGuideOk: 'Got it',
             pwaInstalledToast: 'One World has been installed on your device! 🎉',
             pwaOfflineText: 'Offline Mode — showing cached app shell',
+            heroTagline: 'Discover the world, share your moments, connect beyond borders',
             adminWalletTitle: 'Wallet & BaridiMob Requests',
             adminRipLabel: 'Admin BaridiMob RIP Settings',
             adminRipSave: 'Save RIP Info',
@@ -10683,7 +10774,7 @@
             '</div>' +
             (!isPwaStandalone()
               ? '<button type="button" class="menu-install-card" data-sheet-act="install-app">' +
-                  '<span class="menu-install-icon"><img src="/pwa-192x192.png" alt="One World" /></span>' +
+                  '<span class="menu-install-icon"><img src="/image_f77cf59b.jpg" alt="One World" onerror="this.onerror=null;this.src=\'/pwa-192x192.png\';" /></span>' +
                   '<span class="menu-install-body">' +
                     '<span class="menu-install-title">' + esc(d.pwaMenuTitle) + '</span>' +
                     '<span class="menu-install-sub">' + esc(d.pwaMenuSub) + '</span>' +
@@ -11419,6 +11510,14 @@
           var html = '';
 
           if (isHome) {
+            html +=
+              '<section class="ow-hero-banner" aria-label="One World">' +
+                '<img src="/image_6671de78.jpg" alt="One World" class="ow-hero-img" loading="eager" onerror="this.hidden=true;this.parentElement.classList.add(\'ow-hero-fallback\');" />' +
+                '<div class="ow-hero-scrim">' +
+                  '<h1 class="ow-hero-title" dir="ltr">One World</h1>' +
+                  '<p class="ow-hero-sub">' + esc(d.heroTagline) + '</p>' +
+                '</div>' +
+              '</section>';
             html += renderStoriesHtml();
             html += renderComposerHtml();
 
@@ -16947,8 +17046,15 @@
         });
 
         /* ---- PWA Install Prompt, iOS Guide, Offline Status & Service Worker ---- */
-        var pwaDeferredPrompt = null;
+        var pwaDeferredPrompt = window.deferredPrompt || window.__owDeferredPrompt || null;
         var pwaInstalledFlag = false;
+        var pwaRetryTimer = null;
+
+        window.__owOnPwaPromptReady = function () {
+          pwaDeferredPrompt = window.deferredPrompt || window.__owDeferredPrompt || pwaDeferredPrompt;
+          syncPwaUI();
+          renderMenuSheet();
+        };
 
         function isPwaStandalone() {
           if (pwaInstalledFlag) return true;
@@ -17011,43 +17117,86 @@
           modal.setAttribute('aria-hidden', 'true');
         }
 
-        function triggerPwaInstall() {
-          if (isPwaStandalone()) return;
-          if (pwaDeferredPrompt) {
-            var promptEvt = pwaDeferredPrompt;
-            pwaDeferredPrompt = null;
-            try {
-              promptEvt.prompt();
-              if (promptEvt.userChoice && typeof promptEvt.userChoice.then === 'function') {
-                promptEvt.userChoice.then(function (choice) {
-                  if (choice && choice.outcome === 'accepted') {
-                    pwaInstalledFlag = true;
-                    showToast(t().pwaInstalledToast);
-                    syncPwaUI();
-                    renderMenuSheet();
-                  }
-                }).catch(function () {});
-              }
-            } catch (e) {
-              openPwaGuideModal();
-            }
-            return;
-          }
-          openPwaGuideModal();
+        function getDeferredPwaPrompt() {
+          return window.deferredPrompt || window.__owDeferredPrompt || pwaDeferredPrompt || null;
         }
 
-        window.addEventListener('beforeinstallprompt', function (e) {
-          e.preventDefault();
-          pwaDeferredPrompt = e;
-          syncPwaUI();
-        });
+        function clearDeferredPwaPrompt() {
+          pwaDeferredPrompt = null;
+          window.deferredPrompt = null;
+          window.__owDeferredPrompt = null;
+        }
+
+        function runDeferredPwaPrompt(promptEvt) {
+          clearDeferredPwaPrompt();
+          try {
+            var res = promptEvt.prompt();
+            if (res && typeof res.catch === 'function') res.catch(function () {});
+            if (promptEvt.userChoice && typeof promptEvt.userChoice.then === 'function') {
+              promptEvt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === 'accepted') {
+                  pwaInstalledFlag = true;
+                  showToast(t().pwaInstalledToast);
+                  syncPwaUI();
+                  renderMenuSheet();
+                }
+              }).catch(function () {});
+            }
+          } catch (e) {
+            openPwaGuideModal();
+          }
+        }
+
+        function triggerPwaInstall() {
+          if (isPwaStandalone()) return;
+          var promptEvt = getDeferredPwaPrompt();
+          if (promptEvt && typeof promptEvt.prompt === 'function') {
+            if (pwaRetryTimer) {
+              clearTimeout(pwaRetryTimer);
+              pwaRetryTimer = null;
+            }
+            runDeferredPwaPrompt(promptEvt);
+            return;
+          }
+          if (pwaRetryTimer) return;
+          pwaRetryTimer = setTimeout(function () {
+            pwaRetryTimer = null;
+            if (isPwaStandalone()) return;
+            var retryEvt = getDeferredPwaPrompt();
+            if (retryEvt && typeof retryEvt.prompt === 'function') {
+              runDeferredPwaPrompt(retryEvt);
+            } else {
+              openPwaGuideModal();
+            }
+          }, 500);
+        }
+
         window.addEventListener('appinstalled', function () {
           pwaInstalledFlag = true;
-          pwaDeferredPrompt = null;
+          if (pwaRetryTimer) {
+            clearTimeout(pwaRetryTimer);
+            pwaRetryTimer = null;
+          }
+          clearDeferredPwaPrompt();
           showToast(t().pwaInstalledToast);
           syncPwaUI();
           renderMenuSheet();
         });
+        try {
+          if (window.matchMedia) {
+            var dmMq = window.matchMedia('(display-mode: standalone)');
+            var onDmChange = function (ev) {
+              if (ev && ev.matches) {
+                pwaInstalledFlag = true;
+                clearDeferredPwaPrompt();
+                syncPwaUI();
+                renderMenuSheet();
+              }
+            };
+            if (typeof dmMq.addEventListener === 'function') dmMq.addEventListener('change', onDmChange);
+            else if (typeof dmMq.addListener === 'function') dmMq.addListener(onDmChange);
+          }
+        } catch (e) {}
         window.addEventListener('online', syncPwaUI);
         window.addEventListener('offline', syncPwaUI);
 
@@ -17061,12 +17210,6 @@
         if (pwaInstallModalEl) {
           pwaInstallModalEl.addEventListener('click', function (e) {
             if (e.target === this) closePwaGuideModal();
-          });
-        }
-
-        if ('serviceWorker' in navigator) {
-          window.addEventListener('load', function () {
-            navigator.serviceWorker.register('/sw.js').catch(function () {});
           });
         }
 
